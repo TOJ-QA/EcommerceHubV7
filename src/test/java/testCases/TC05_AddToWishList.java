@@ -9,6 +9,8 @@ import pageObjects.LoginPage;
 import pageObjects.ProductPage;
 import testBase.BaseClass;
 import utilities.RetryAnalyzer;
+import org.testng.annotations.Optional;
+import org.testng.annotations.Parameters;
 
 public class TC05_AddToWishList extends BaseClass {
 

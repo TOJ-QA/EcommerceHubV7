@@ -8,7 +8,7 @@ import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.Date;
 import java.util.Properties;
-
+import org.testng.annotations.Optional;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.OutputType;
@@ -24,8 +24,8 @@ import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Parameters;
 import org.openqa.selenium.remote.RemoteWebDriver;
+import org.testng.annotations.Parameters;
 
 public class BaseClass {
 
@@ -41,10 +41,13 @@ public class BaseClass {
     }
 
     // ================= SETUP =================
+   
     @BeforeClass(groups = { "sanity", "regression", "datadriven" })
     @Parameters({ "os", "browser" })
-    public void openApp(String os, String br) {
-
+    public void openApp(
+        @Optional("windows") String os,
+        @Optional("chrome") String br) {
+    
         log.info("========== Test Execution Started ==========");
         log.debug("Operating System: {}", os);
         log.debug("Browser Parameter Received: {}", br);
