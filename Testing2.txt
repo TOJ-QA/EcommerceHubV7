@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 Testing from Eclipse to GitHub
+=======
+From Github to Eclipse
+>>>>>>> 94dc738f5ced3324d308da3e2688ab05a45e0817

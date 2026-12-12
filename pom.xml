@@ -3,6 +3,9 @@
   <groupId>EcommerceHubV7</groupId>
   <artifactId>EcommerceHubV7</artifactId>
   <version>0.0.1-SNAPSHOT</version>
+
+
+[CRLF]> 47f768a807e24200a5a6ae545a02252b
   
   <build>
 	 <pluginManagement>
