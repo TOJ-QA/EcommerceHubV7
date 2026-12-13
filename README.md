@@ -2,10 +2,6 @@
 Hybrid Test Automation Framework | Selenium • Java • TestNG • Maven
 A modular UI test automation framework for an e-commerce application, designed for maintainability, repeatable execution, and extensible reporting.
 
-
-
-
-
 Repository · Getting Started · Execution · Architecture
 </div>📖 Overview
 EcommerceHub V7 is a Java-based Selenium automation project organized around a hybrid testing approach: reusable page objects, TestNG test orchestration, Maven dependency management, and supporting utilities for test data, logging, and reports.
