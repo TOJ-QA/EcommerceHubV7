@@ -1,9 +1,17 @@
 package pageObjects;
 
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.ElementNotInteractableException;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.StaleElementReferenceException;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class AffiliatePage extends BasePage {
 
@@ -11,64 +19,61 @@ public class AffiliatePage extends BasePage {
         super(driver);
     }
 
-    @FindBy(xpath = "//a[normalize-space()='Affiliate']")
-    WebElement affiliateLink;
-
-    @FindBy(id = "input-company")
-    WebElement inputCompany;
-
-    @FindBy(id = "input-website")
-    WebElement inputWebsite;
-
-    @FindBy(id = "input-tax")
-    WebElement inputTax;
-
-    @FindBy(id = "input-cheque")
-    WebElement inputCheque;
-
-    @FindBy(xpath = "//button[normalize-space()='Continue']")
-    WebElement continueButton;
-
-    @FindBy(xpath = "//div[@class='alert alert-success alert-dismissible']")
-    WebElement successMessage;
-
     public void navigateToAffiliateForm() throws InterruptedException {
-        scrollToView(affiliateLink);
-    	Thread.sleep(500);
-    	scrollAndClick(affiliateLink);
-    	
+        // Wait for login to finish before clicking anything
+        getWait().until(ExpectedConditions.titleIs("My Account"));
+        safeClick(By.xpath("//a[normalize-space()='Affiliate']"));
     }
 
     public void fillAffiliateDetails(String company, String website, String tax, String chequeName)
             throws InterruptedException {
-        inputCompany.clear();
-        inputCompany.sendKeys(company);
-
-        inputWebsite.clear();
-        inputWebsite.sendKeys(website);
-
-        inputTax.clear();
-        inputTax.sendKeys(tax);
-
-        scrollToView(inputCheque);
-        Thread.sleep(300);
-        inputCheque.clear();
-        inputCheque.sendKeys(chequeName);
-
-        scrollAndClick(continueButton);
+        type(By.id("input-company"), company);
+        type(By.id("input-website"), website);
+        type(By.id("input-tax"), tax);
+        type(By.id("input-cheque"), chequeName);
+        safeClick(By.xpath("//button[normalize-space()='Continue']"));
     }
 
     public boolean isAffiliateAdded() {
-        return successMessage.isDisplayed();
+        try {
+            getWait().until(ExpectedConditions.visibilityOfElementLocated(
+                    By.xpath("//div[@class='alert alert-success alert-dismissible']")));
+            return true;
+        } catch (TimeoutException e) {
+            return false;
+        }
     }
 
-    private void scrollToView(WebElement element) {
-        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
+    // Waits up to 10 seconds, retrying if the page redraws
+    private WebDriverWait getWait() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.ignoring(StaleElementReferenceException.class)
+            .ignoring(ElementNotInteractableException.class)
+            .ignoring(ElementClickInterceptedException.class);
+        return wait;
     }
 
-    private void scrollAndClick(WebElement element) throws InterruptedException {
-        scrollToView(element);
-        Thread.sleep(500);
-        element.click();
+    private void scrollTo(WebElement element) {
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block:'center'});", element);
+    }
+
+    private void safeClick(By locator) {
+        getWait().until(d -> {
+            WebElement element = d.findElement(locator);
+            scrollTo(element);
+            element.click();
+            return true;
+        });
+    }
+
+    private void type(By locator, String text) {
+        getWait().until(d -> {
+            WebElement element = d.findElement(locator);
+            scrollTo(element);
+            element.clear();
+            element.sendKeys(text);
+            return true;
+        });
     }
 }

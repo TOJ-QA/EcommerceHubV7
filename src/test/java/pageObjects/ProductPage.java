@@ -39,7 +39,6 @@ public class ProductPage extends BasePage {
        // ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", wishlistIcon);
         wishlistIcon.click();
     }
-
 //    public boolean isSuccessMessageDisplayed() {
 //        return successMessage.getText().contains("Success");
 //    }
@@ -53,8 +52,6 @@ public class ProductPage extends BasePage {
         input_DeliveryDate.sendKeys(formattedDate);
     }
     
-    
-
     public void clickAddToCart() throws InterruptedException {
     	// Scroll into view
 		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", btn_AddToCart);

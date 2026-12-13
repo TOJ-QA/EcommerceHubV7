@@ -49,6 +49,9 @@ public class TC05_AddToWishList extends BaseClass {
             log.info("Submitting login");
             lp.clickLogin();
 
+            new org.openqa.selenium.support.ui.WebDriverWait(getDriver(), java.time.Duration.ofSeconds(10))
+            .until(d -> d.getTitle().equals("My Account"));
+            
             // Step 2: Navigate to product
             log.debug("Initializing CategoryPage");
             CategoryPage cp = new CategoryPage(getDriver());
