@@ -21,9 +21,13 @@ public class TC05_AddToWishList extends BaseClass {
     void testAddToWishList() {
 
         log.info("===== TC05_AddToWishList STARTED =====");
+     
+        	try {
+        	    // Start logged out, even on a retry
+        	    getDriver().manage().deleteAllCookies();
+        	    getDriver().navigate().refresh();
 
-        try {
-            // Step 1: Login
+        	    // Step 1: Login// Step 1: Login
             log.debug("Initializing HomePage");
             HomePage hp = new HomePage(getDriver());
 
