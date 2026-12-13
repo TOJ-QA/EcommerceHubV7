@@ -20,6 +20,10 @@ public class TC06_AddAffiliate extends BaseClass {
         log.info("===== TC06_AddAffiliate STARTED =====");
 
         try {
+        	// Start logged out, even on a retry
+        	getDriver().manage().deleteAllCookies();
+        	getDriver().navigate().refresh();
+        	
             // Step 1: Login
             log.debug("Initializing HomePage");
             HomePage hp = new HomePage(getDriver());
